@@ -1,0 +1,55 @@
+<!-- A simple to do list with extra functionality -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do</title>
+</head>
+<body>
+    <div>
+        <h1>A To Do List</h1>
+        <input id="add-task" type="text" placeholder="Add a new task.">
+        <button id="add-button">add</button>
+        <button id="done-button">done</button>
+        <ul id="task-list"></ul>
+    </div>
+</body>
+
+<script>
+    // starting by selecting elements
+    const inputTaskField = document.getElementById("add-task");
+    const theAddButton = document.getElementById("add-button");
+    const theDoneButton = document.getElementById("done-button");
+    const theList = document.getElementById("task-list");
+
+
+    //to add a task
+    theAddButton.addEventListener("click", () => {
+        const textOfTask = inputTaskField.value; // getting the value of the task written and assigning it to a variable caled textOfTask.
+
+        const aTaskItem = document.createElement("li"); //using the DOM to select every item added to the unorderd list in order to edit, so javscript to edit it.
+        aTaskItem.textContent = textOfTask; //here you take the string input earlier and assign it as a value of a task item, like adding items to the list.
+
+        theList.appendChild(aTaskItem); //you append the values of each new entry to the list itself.
+        inputTaskField.value = ""; //here you clear the input field again so you can input another item.
+    });
+
+    //Marking a task as completed
+    theList.addEventListener("click", (event) => {
+        if(event.target.tagName === "LI"){
+            event.target.classList.toggle("completed");
+        }
+    });
+
+    //strike completed tasks
+    theDoneButton.addEventListener("click", () => {
+        const allCompletedTasks = document.querySelectorAll(".completed");
+        allCompletedTasks.forEach((task) => {
+            task.style.textDecoration = "line-through";
+        });
+    });
+
+
+</script>
+</html>
